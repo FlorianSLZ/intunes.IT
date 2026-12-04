@@ -1,0 +1,22 @@
+---
+import { HERO_IMAGE } from '../data/site';
+---
+<section class="hero">
+  <div>
+    <div class="psa-bar">🚨 Public Service Announcement &nbsp;·&nbsp; for the love of endpoints</div>
+    <h1>It's <span class="mark-good">Intune</span>,<br>not <span class="mark-bad">Intunes</span>.</h1>
+    <p class="hero-body"><strong>Confused?</strong><br>Microsoft Intune is a cloud-based device management platform that manages and secures corporate devices, apps, and data — it keeps your fleet compliant. It has nothing to do with Apple's iTunes, the app that made you burn mix CDs in 2006, yet people keep saying "Microsoft Intunes" anyway. Every time someone types "Intunes" in a support ticket, an IT admin loses a year of their life.</p>
+    <p style="font-size:12px; color:var(--ink-subdued); margin-top:-16px; margin-bottom:24px;">intunes.IT is an independent parody/PSA project — not affiliated with, endorsed by, or sponsored by Microsoft or Apple.</p>
+    <div class="cta">
+      <button class="btn btn-primary" id="pledgeBtn">I solemnly swear to say "Microsoft Intune"</button>
+      <button class="btn btn-secondary" id="copyBtn">Copy the correct name</button>
+    </div>
+    <p id="pledgeMsg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="hero-img">
+    <picture>
+      <source srcset={HERO_IMAGE.avif} type="image/avif">
+      <img src={HERO_IMAGE.png} alt={HERO_IMAGE.alt} fetchpriority="high" decoding="async" width={HERO_IMAGE.width} height={HERO_IMAGE.height}>
+    </picture>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+<article class="card quiz">
+  <h2 class="card-title">Quiz: Is it Intune?</h2>
+  <p style="font-size:13px; color:var(--ink-muted)">Click the correct button depending on whether the word shown is actually Intune.</p>
+  <div id="quizPlayArea">
+    <div class="quiz-row" id="quizRow">
+      <strong id="quizWord">Intune</strong>
+      <div class="quiz-actions">
+        <button class="btn btn-success" data-ans="correct">Right</button>
+        <button class="btn btn-danger" data-ans="wrong">Wrong</button>
+      </div>
+    </div>
+    <p id="quizFeedback"></p>
+    <p id="quizStreak" class="streak-bar"></p>
+  </div>
+  <div class="quiz-footer-links">
+    <button type="button" class="quiz-help-link" id="examModeBtn">Exam Mode</button>
+    <span class="quiz-footer-sep">·</span>
+    <button type="button" class="quiz-help-link" id="quizHelpBtn" aria-haspopup="dialog">How to play</button>
+  </div>
+</article>

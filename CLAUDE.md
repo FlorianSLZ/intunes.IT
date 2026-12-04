@@ -6,17 +6,26 @@ A single-page parody/PSA website that corrects the common mistake of calling Mic
 
 ## Tech stack
 
-Vanilla HTML/CSS/JS only. **No build step. No npm. No framework.**
+[Astro](https://astro.build) static site, no UI framework, no client-side framework.
 
-- One file: `index.html` contains all HTML, CSS (in `<style>`), and JS (in `<script>`)
-- One CDN dependency: `canvas-confetti` loaded from jsDelivr
-- Images live in `images/`
+- `npm run dev`: local dev server. `npm run build`: static build into `dist/`. `npm run preview`: serve `dist/`.
+- One page: `src/pages/index.astro`, composed from `src/layouts/BaseLayout.astro` (head, meta, JSON-LD) and the section components in `src/components/`.
+- Styles: `src/styles/global.css`, inlined into the page at build time (`build.inlineStylesheets: 'always'`).
+- Client JS: `src/scripts/main.js` (quiz, chips, marquee shuffle, modals, Exam Mode) and `src/scripts/certificate.js` (certificate page). Astro bundles them into one hashed module under `/_astro/`.
+- Shared content and settings: `src/data/site.ts`. **Edit content there, not in the components**, whenever it appears in more than one place.
+- Static files served as-is: `public/` (images, `_headers`, `robots.txt`, `llms.txt`, favicon, IndexNow key).
+- One CDN dependency at runtime: `canvas-confetti` from jsDelivr, loaded lazily on the first correct quiz answer.
 
-Do not introduce a build system, bundler, or package.json unless the scope of the project fundamentally changes.
+Keep it lean: no UI framework integrations (React, Vue…), no CSS framework, no extra npm dependencies without a real need. The only dependency is `astro`, pinned to an exact version.
+
+## Deployment
+
+Cloudflare Workers static assets, Worker name `intunes`, configured in `wrangler.jsonc`. `wrangler deploy` runs `npm run build` first (`build.command`) and uploads **only `dist/`**. Repo files such as `CLAUDE.md`, `README.md` or `wrangler.jsonc` are therefore never public. Keep the Worker `name` unchanged: a different name deploys a new Worker instead of updating the live one.
 
 ## Key design decisions
 
-- **Single file** — the whole site is `index.html`. Keep it that way unless there's a strong reason to split.
+- **Single page** — everything lives on `/`. The source is split into components for maintainability only; the rendered page is one document.
+- **Build-time rendering** — the marquee, Hall of Misspellings chips, fact badges and FAQ are rendered into the HTML at build time, so crawlers and AI engines see them without running JS. The client script only shuffles the marquee and adds behaviour.
 - **Light Fluent Design theme** — CSS custom properties defined in `:root` (`--primary`, `--ink`, `--canvas`, `--surface-*`, etc.) follow Microsoft's Fluent Design System (redesigned from an earlier dark theme in commit `c593a75`). `<meta name="color-scheme" content="light">` locks this in — don't reintroduce `prefers-color-scheme`/dark-mode handling on the main page without a deliberate redesign decision.
 - **No external fonts** — uses `'Segoe UI'`/system font stack.
 - **Responsive** — two breakpoints: `@media (max-width: 820px)` hides the hero image, `@media (max-width: 900px)` stacks the panel grid, bumps base font to 16px, and enlarges tap targets to 44px.
@@ -29,50 +38,54 @@ Do not introduce a build system, bundler, or package.json unless the scope of th
 
 ## Images
 
+All in `public/images/`, served at stable URLs (`/images/...`), because the social preview and the JSON-LD reference them by absolute URL.
+
 | File | Purpose |
 |---|---|
-| `images/intune-warning.avif` | Header logo (primary format) |
-| `images/intune-warning.png` | PNG fallback |
-| `images/intune-warning.ico` | Favicon |
-| `images/Bart-ItsIntune-notIntunes.png` | OG `<meta>` social preview image |
+| `intune-warning.avif` | Header logo (primary format) |
+| `intune-warning.png` | PNG fallback |
+| `intune-warning.ico` | Favicon |
+| `Bart-ItsIntune-notIntunes.avif` / `.png` | Hero image; the PNG is also the OG/Twitter social preview |
 
 ## Certificate popup
 
-The "Intune Certified!" flow (`buildCertHtml()` in the main `<script>` block) opens a separate HTML document in a new tab, built as a JS template string. That popup has its **own** dark/light theme toggle (`prefers-color-scheme` + a manual switch, default dark) — this is intentionally independent of the main page's light Fluent theme and should stay that way.
+The "Intune Certified!" flow opens a separate HTML document in a new tab, built as a template string by `buildCertHtml()` in `src/scripts/certificate.js`. That popup has its **own** dark/light theme toggle (`prefers-color-scheme` + a manual switch, default dark) — this is intentionally independent of the main page's light Fluent theme and should stay that way. It deliberately has no analytics. Its inline `<script>` runs under the main page's CSP (an `about:blank` popup inherits it), which is why the CSP keeps `'unsafe-inline'`.
 
 ## Extending the typo list
 
-The canonical list is the `typos` array in the `<script>` block (~line 583). It is used in three places:
+The canonical list is the `typos` array in `src/data/site.ts`. It is used in three places:
 
-1. **Marquee** — two tracks built from shuffled copies
-2. **Hall of Misspellings chips** — interactive buttons that "self-correct"
+1. **Marquee** — two tracks rendered at build time, shuffled on every load
+2. **Hall of Misspellings chips** — buttons that "self-correct" when clicked
 3. **Quiz words** — mixed into the flash-card pool alongside the two correct forms
 
 Add new entries to the `typos` array only; they automatically appear in all three sections.
 
 ## Quiz correctness logic
 
-Only two strings are considered correct: `'Intune'` and `'Microsoft Intune'` (exact, case-sensitive). Everything else in the pool is wrong. See the `check()` function for the comparison.
+Only the strings in `correctNames` (`src/data/site.ts`) are correct: `'Intune'` and `'Microsoft Intune'` (exact, case-sensitive). Everything else in the pool is wrong. See `check()` in `src/scripts/main.js`.
 
-## SEO / GEO infrastructure files
-
-Root-level files alongside `index.html`, all deployed as-is (static hosting, no build step):
+## SEO / GEO
 
 | File | Purpose |
 |---|---|
-| `robots.txt` | Wildcard `Allow: /` plus explicit per-bot `Allow: /` rules for AI citation/search crawlers (GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Bingbot, Applebot, DuckAssistBot) so a future blanket `Disallow` can't silently cut them off. Training crawlers (`anthropic-ai`, `CCBot`, `cohere-ai`) are explicitly allowed too: the site's goal is to teach models the correct name, so being in training data helps. |
-| `sitemap.xml` | Single `<url>` entry for `https://intunes.it/`. Bump `<lastmod>` when content meaningfully changes. |
-| `llms.txt` | Markdown summary for AI answer engines ([llmstxt.org](https://llmstxt.org) format: H1, blockquote, key facts, links to sources) — keep in sync with the page's core definition and FAQ if that copy changes. |
-| `_headers` | Security headers (HSTS, CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) for the hosting platform (Cloudflare Pages format), plus 30-day caching for `images/*` and `favicon.ico`, explicit UTF-8 `Content-Type` for the `.txt`/`.xml` files, and `X-Robots-Tag: noindex` on the IndexNow key file. Image filenames are not hashed: when you replace an image, rename it or accept up to 30 days of stale caches. |
-| `.assetsignore` | The live site runs on Cloudflare Workers static assets with the repo root as the assets directory, so every file in the repo is public unless listed here. It keeps `CLAUDE.md`, `README.md`, `wrangler.*`, `.claude/` and other tooling off the site. Add any new non-website file (docs, configs, scripts) to it. |
-| `<key>.txt` (32-char hex filename) | IndexNow key file. The filename **is** the key. If regenerated, update both the filename and its contents together. |
+| `public/robots.txt` | Wildcard `Allow: /` plus explicit per-bot `Allow: /` rules for AI citation/search crawlers (GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Bingbot, Applebot, DuckAssistBot) so a future blanket `Disallow` can't silently cut them off. Training crawlers (`anthropic-ai`, `CCBot`, `cohere-ai`) are explicitly allowed too: the site's goal is to teach models the correct name, so being in training data helps. |
+| `src/pages/sitemap.xml.ts` | Generates `/sitemap.xml` (single URL) at build time; `<lastmod>` comes from `LAST_FACT_CHECK`. |
+| `public/llms.txt` | Markdown summary for AI answer engines ([llmstxt.org](https://llmstxt.org) format: H1, blockquote, key facts, links to sources) — keep in sync with the page's core definition and FAQ if that copy changes. |
+| `public/_headers` | Security headers (HSTS, CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`); immutable 1-year caching for the hashed `/_astro/*` files; 30-day caching for `images/*` and `favicon.ico`; explicit UTF-8 `Content-Type` for the `.txt`/`.xml` files; `X-Robots-Tag: noindex` on the IndexNow key file. Image filenames are not hashed: when you replace an image, rename it or accept up to 30 days of stale caches. |
+| `public/<key>.txt` (32-char hex filename) | IndexNow key file. The filename **is** the key. If regenerated, update both the filename and its contents together. |
 
-Structured data lives in `index.html`'s `<head>` as five separate JSON-LD blocks: `FAQPage` (`#faq`), `Organization` (`#org`), `WebSite` (`#website`, includes `disambiguatingDescription` — important given the domain itself is the misspelling this site corrects), `WebPage` (`#webpage`), and an `@graph` with the two products the page disambiguates, `#microsoft-intune` and `#itunes` (referenced by the `WebPage`'s `about` and `mentions`). The `FAQPage` answers must match the visible FAQ text word for word. They're linked via `@id` references, not nested — keep it that way when editing so the entity graph stays valid. The `Organization`'s `founder` is the same `https://scloud.work/#person` entity that scloud.work's own schema declares (with its `sameAs` profile links) — keep both sites' `@id` and profile links aligned. Dates are fixed and bumped by hand after a real fact-check, all in one go: the visible "Last checked" (`#faqCheckedDate`) and "Last fact-checked" (`#lastCheckedDate`) months, the `WebSite` schema's `dateModified`, and `sitemap.xml`'s `<lastmod>`. Never auto-set them to "today" with JS: Google treats artificial freshness as a negative signal.
+Structured data is built in `src/layouts/BaseLayout.astro` as five separate JSON-LD blocks: `FAQPage` (`#faq`), `Organization` (`#org`), `WebSite` (`#website`, includes `disambiguatingDescription` — important given the domain itself is the misspelling this site corrects), `WebPage` (`#webpage`), and an `@graph` with the two products the page disambiguates, `#microsoft-intune` and `#itunes` (referenced by the `WebPage`'s `about` and `mentions`). They're linked via `@id` references, not nested — keep it that way when editing so the entity graph stays valid. The `Organization`'s `founder` is the same `https://scloud.work/#person` entity that scloud.work's own schema declares (with its `sameAs` profile links) — keep both sites' `@id` and profile links aligned.
+
+The visible FAQ and the `FAQPage` schema are both rendered from the `faq` array in `src/data/site.ts`, so they always match word for word.
+
+**Dates:** `LAST_FACT_CHECK` in `src/data/site.ts` is the single date of the last real fact-check. It drives the visible "Last checked" / "Last fact-checked" months, the `WebSite` schema's `dateModified` and the sitemap's `<lastmod>`. Bump it by hand, and only after actually re-checking the facts. Never derive it from the build date or "today": Google treats artificial freshness as a negative signal.
 
 ## What to avoid
 
-- Do not add frameworks, bundlers, or npm dependencies.
+- Do not add UI frameworks, CSS frameworks or npm dependencies without a real need.
+- Do not move images out of `public/` into Astro's image pipeline: their URLs must stay stable for the social preview and JSON-LD.
 - Do not change the light Fluent color scheme without a strong reason — it is the intended aesthetic (the certificate popup's separate dark/light toggle is the one deliberate exception).
 - Do not soften the snarky tone into something corporate-neutral.
-- Do not add tracking scripts or analytics without the owner's explicit sign-off. The self-hosted Umami snippet (`stats.salnova.ch/insights.js` in `<head>`) is the one approved script; its host must stay in the CSP's `script-src` and `connect-src`. The certificate popup deliberately has no analytics.
-- Do not let the visible "last fact-checked" dates, the `WebSite` schema's `dateModified` and the sitemap's `<lastmod>` drift out of sync — bump all of them together, by hand, and only after an actual fact-check.
+- Do not add tracking scripts or analytics without the owner's explicit sign-off. The self-hosted Umami snippet (`stats.salnova.ch/insights.js` in `BaseLayout.astro`) is the one approved script; its host must stay in the CSP's `script-src` and `connect-src` (`public/_headers`). The certificate popup deliberately has no analytics.
+- Do not auto-set the fact-check date; change `LAST_FACT_CHECK` by hand only.

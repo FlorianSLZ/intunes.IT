@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the existing Worker's name, or a deploy creates a new Worker.
+  "name": "intunes",
+  "compatibility_date": "2026-12-04",
+  "observability": {
+    "enabled": true
+  },
+  // `wrangler deploy` runs the Astro build first, then uploads dist/ only.
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist"
+  }
+}

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import QuickGuide from '../components/QuickGuide.astro';
+import Quiz from '../components/Quiz.astro';
+import HallOfMisspellings from '../components/HallOfMisspellings.astro';
+import Sightings from '../components/Sightings.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import CertModal from '../components/CertModal.astro';
+import QuizHelpModal from '../components/QuizHelpModal.astro';
+import ExamOverlay from '../components/ExamOverlay.astro';
+---
+<BaseLayout>
+  <Header />
+
+  <main class="container">
+    <Hero />
+
+    <section class="panel" aria-label="Education and shenanigans">
+      <QuickGuide />
+      <Quiz />
+      <HallOfMisspellings />
+      <Sightings />
+      <Faq />
+    </section>
+  </main>
+
+  <Footer />
+
+  <CertModal />
+  <QuizHelpModal />
+  <ExamOverlay />
+
+  <script src="../scripts/main.js"></script>
+</BaseLayout>

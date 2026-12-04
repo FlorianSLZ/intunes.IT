@@ -1,0 +1,149 @@
+---
+import '../styles/global.css';
+import {
+  SITE_URL, SITE_NAME, PAGE_TITLE, META_DESCRIPTION, DATE_PUBLISHED, LAST_FACT_CHECK,
+  HERO_IMAGE, INTUNE_DOCS_URL, faq,
+} from '../data/site';
+
+const ogImage = new URL(HERO_IMAGE.png, SITE_URL).href;
+const logoImage = new URL('/images/intune-warning.png', SITE_URL).href;
+
+// Structured data. Separate blocks linked by @id (not nested), so the entity graph
+// stays valid. See CLAUDE.md before changing it.
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${SITE_URL}#faq`,
+    mainEntity: faq.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': 'https://scloud.work/#org',
+    name: 'scloud.work',
+    url: 'https://scloud.work',
+    logo: { '@type': 'ImageObject', url: logoImage, width: 512, height: 512 },
+    founder: {
+      '@type': 'Person',
+      '@id': 'https://scloud.work/#person',
+      name: 'Florian Salzmann',
+      url: 'https://scloud.work/en/about-florian/',
+      sameAs: [
+        'https://www.linkedin.com/in/fsalzmann/',
+        'https://github.com/FlorianSLZ',
+        'https://x.com/FlorianSLZ',
+        'https://mvp.microsoft.com/en-us/PublicProfile/5005162',
+      ],
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}#website`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    description: 'A lovingly snarky PSA correcting the common mistake of calling Microsoft Intune "Intunes".',
+    disambiguatingDescription:
+      'Independent parody and PSA site pointing out a common spelling mistake. Not affiliated with, endorsed by, or sponsored by Microsoft or Apple. "Intunes" is not a real product name.',
+    image: ogImage,
+    inLanguage: 'en',
+    dateModified: LAST_FACT_CHECK,
+    publisher: { '@id': 'https://scloud.work/#org' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${SITE_URL}#webpage`,
+    url: SITE_URL,
+    name: PAGE_TITLE,
+    description:
+      'Microsoft Intune is a cloud-based device management (MDM/MAM) service. Apple\'s iTunes is a media app. The correct product name is Intune or Microsoft Intune, never "Intunes".',
+    isPartOf: { '@id': `${SITE_URL}#website` },
+    about: { '@id': `${SITE_URL}#microsoft-intune` },
+    mentions: { '@id': `${SITE_URL}#itunes` },
+    mainEntity: { '@id': `${SITE_URL}#faq` },
+    primaryImageOfPage: { '@type': 'ImageObject', url: ogImage, width: HERO_IMAGE.width, height: HERO_IMAGE.height },
+    datePublished: DATE_PUBLISHED,
+    publisher: { '@id': 'https://scloud.work/#org' },
+    inLanguage: 'en',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Thing',
+        '@id': `${SITE_URL}#microsoft-intune`,
+        name: 'Microsoft Intune',
+        alternateName: 'Intune',
+        description:
+          'Cloud-based endpoint management service from Microsoft for mobile device management (MDM) and mobile application management (MAM).',
+        url: INTUNE_DOCS_URL,
+        sameAs: ['https://en.wikipedia.org/wiki/Microsoft_Intune', INTUNE_DOCS_URL],
+      },
+      {
+        '@type': 'Thing',
+        '@id': `${SITE_URL}#itunes`,
+        name: 'iTunes',
+        description: 'Media player, media library and device management app from Apple. Unrelated to Microsoft Intune.',
+        sameAs: 'https://en.wikipedia.org/wiki/ITunes',
+      },
+    ],
+  },
+];
+
+// Escape "<" so no JSON string can ever close the <script> element early.
+const toJsonLd = (data: unknown) => JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{PAGE_TITLE} | {SITE_NAME}</title>
+  <meta name="description" content={META_DESCRIPTION} />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="scloud.work" />
+  <meta name="color-scheme" content="light" />
+  <meta name="generator" content={Astro.generator} />
+  <link rel="canonical" href={SITE_URL} />
+  <link rel="icon" type="image/x-icon" href="/images/intune-warning.ico" />
+  <link rel="apple-touch-icon" href="/images/intune-warning.png" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+  <!-- Self-hosted Umami analytics (owner-approved). Keep stats.salnova.ch in the CSP (public/_headers). -->
+  <script is:inline defer src="https://stats.salnova.ch/insights.js" data-website-id="0978f4fe-39ed-4689-ac7a-ae3d192f4505"></script>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content={SITE_URL} />
+  <meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:title" content={PAGE_TITLE} />
+  <meta property="og:description" content={META_DESCRIPTION} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content={String(HERO_IMAGE.width)} />
+  <meta property="og:image:height" content={String(HERO_IMAGE.height)} />
+  <meta property="og:image:alt" content={HERO_IMAGE.alt} />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={PAGE_TITLE} />
+  <meta name="twitter:description" content={META_DESCRIPTION} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image:alt" content={HERO_IMAGE.alt} />
+
+  {schemas.map((schema) => <script is:inline type="application/ld+json" set:html={toJsonLd(schema)} />)}
+
+  <!-- canvas-confetti is only fetched on the first correct quiz answer, so a DNS hint is enough -->
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+</head>
+<body>
+  <slot />
+</body>
+</html>
