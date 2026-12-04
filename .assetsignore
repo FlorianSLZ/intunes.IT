@@ -1,0 +1,19 @@
+# Files in the repo root that Cloudflare Workers must NOT upload as public assets.
+# The deploy uses the whole repo root as the assets directory (wrangler "assets.directory": "."),
+# so anything not listed here is served at https://intunes.it/<path>.
+# Same syntax as .gitignore.
+
+# Repo and tooling
+.git
+.github
+.gitignore
+.claude
+node_modules
+.wrangler
+wrangler.json
+wrangler.jsonc
+wrangler.toml
+
+# Project docs (not part of the website)
+CLAUDE.md
+README.md
