@@ -83,6 +83,18 @@
       "url": "https://intunes.it/images/intune-warning.png",
       "width": 512,
       "height": 512
+    },
+    "founder": {
+      "@type": "Person",
+      "@id": "https://scloud.work/#person",
+      "name": "Florian Salzmann",
+      "url": "https://scloud.work/en/about-florian/",
+      "sameAs": [
+        "https://www.linkedin.com/in/fsalzmann/",
+        "https://github.com/FlorianSLZ",
+        "https://x.com/FlorianSLZ",
+        "https://mvp.microsoft.com/en-us/PublicProfile/5005162"
+      ]
     }
   }
   </script>
@@ -659,21 +671,9 @@
     buildTrack(document.getElementById('typoTrack1'));
     buildTrack(document.getElementById('typoTrack2'));
 
-    // Keep the footer's "last fact-checked" month current for visitors
-    const checkedLabel = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-    document.getElementById('lastCheckedDate').textContent = checkedLabel;
-    const faqCheckedEl = document.getElementById('faqCheckedDate');
-    if (faqCheckedEl) faqCheckedEl.textContent = checkedLabel;
-
-    // Keep the WebSite schema's dateModified in sync with the visible freshness date above
-    const websiteSchemaEl = document.getElementById('websiteSchema');
-    if (websiteSchemaEl) {
-      try {
-        const schema = JSON.parse(websiteSchemaEl.textContent);
-        schema.dateModified = new Date().toISOString().slice(0, 10);
-        websiteSchemaEl.textContent = JSON.stringify(schema);
-      } catch (e) { /* leave schema untouched if parsing fails */ }
-    }
+    // The "last fact-checked" dates (#lastCheckedDate, #faqCheckedDate), the WebSite
+    // schema's dateModified and sitemap.xml's lastmod are fixed values, bumped by hand
+    // together after a real fact-check. Do not auto-set them to "today".
 
     // Fact badges
     const facts = [

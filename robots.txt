@@ -37,15 +37,15 @@ Allow: /
 User-agent: DuckAssistBot
 Allow: /
 
-# Training-only crawlers (no citation/search benefit to this site) are excluded;
-# the citation/search bots above remain allowed.
+# Training crawlers are welcome too: the whole point of this site is to teach
+# models that the product is called "Intune", not "Intunes".
 User-agent: anthropic-ai
-Disallow: /
+Allow: /
 
 User-agent: CCBot
-Disallow: /
+Allow: /
 
 User-agent: cohere-ai
-Disallow: /
+Allow: /
 
 Sitemap: https://intunes.it/sitemap.xml
