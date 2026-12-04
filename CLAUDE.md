@@ -10,6 +10,7 @@ A single-page parody/PSA website that corrects the common mistake of calling Mic
 
 - `npm run dev`: local dev server. `npm run build`: static build into `dist/`. `npm run preview`: serve `dist/`.
 - One page: `src/pages/index.astro`, composed from `src/layouts/BaseLayout.astro` (head, meta, JSON-LD) and the section components in `src/components/`.
+- Plus `src/pages/404.astro`: the not-found page (see below).
 - Styles: `src/styles/global.css`, inlined into the page at build time (`build.inlineStylesheets: 'always'`).
 - Client JS: `src/scripts/main.js` (quiz, chips, marquee shuffle, modals, Exam Mode) and `src/scripts/certificate.js` (certificate page). Astro bundles them into one hashed module under `/_astro/`.
 - Shared content and settings: `src/data/site.ts`. **Edit content there, not in the components**, whenever it appears in more than one place.
@@ -20,7 +21,7 @@ Keep it lean: no UI framework integrations (React, Vue…), no CSS framework, no
 
 ## Deployment
 
-Cloudflare Workers static assets, Worker name `intunes`, configured in `wrangler.jsonc`. `wrangler deploy` runs `npm run build` first (`build.command`) and uploads **only `dist/`**. Repo files such as `CLAUDE.md`, `README.md` or `wrangler.jsonc` are therefore never public. Keep the Worker `name` unchanged: a different name deploys a new Worker instead of updating the live one.
+Cloudflare Workers static assets, Worker name `intunes`, configured in `wrangler.jsonc`. `wrangler deploy` runs `npm run build` first (`build.command`) and uploads **only `dist/`**. Repo files such as `CLAUDE.md`, `README.md` or `wrangler.jsonc` are therefore never public. Keep the Worker `name` unchanged: a different name deploys a new Worker instead of updating the live one. `assets.not_found_handling: "404-page"` makes unknown paths return `dist/404.html` with a real 404 status.
 
 ## Key design decisions
 
@@ -29,6 +30,10 @@ Cloudflare Workers static assets, Worker name `intunes`, configured in `wrangler
 - **Light Fluent Design theme** — CSS custom properties defined in `:root` (`--primary`, `--ink`, `--canvas`, `--surface-*`, etc.) follow Microsoft's Fluent Design System (redesigned from an earlier dark theme in commit `c593a75`). `<meta name="color-scheme" content="light">` locks this in — don't reintroduce `prefers-color-scheme`/dark-mode handling on the main page without a deliberate redesign decision.
 - **No external fonts** — uses `'Segoe UI'`/system font stack.
 - **Responsive** — two breakpoints: `@media (max-width: 820px)` hides the hero image, `@media (max-width: 900px)` stacks the panel grid, bumps base font to 16px, and enlarges tap targets to 44px.
+
+## 404 page
+
+`src/pages/404.astro` reuses the header, footer and Fluent styles. Its animation is pure CSS, scoped to the page: the red "Intunes" badge loses its wobbling "s", turns blue and gets a ✓ (click to replay), while a mock "Device sync" card fills up and fails with "page not found (0x404)". All art is original (an inline SVG device, no third-party characters). With `prefers-reduced-motion` it jumps straight to the end state. It renders `BaseLayout` with `indexable={false}`: `noindex, follow`, no canonical, Open Graph, Twitter card or JSON-LD. Umami still loads, so 404 hits show up in analytics.
 
 ## Tone and copy rules
 

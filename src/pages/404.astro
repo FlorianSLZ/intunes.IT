@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_NAME, INTUNE_DOCS_URL } from '../data/site';
+---
+<BaseLayout
+  title={`Page not found (404) | ${SITE_NAME}`}
+  description="This page doesn't exist. Neither does Intunes."
+  indexable={false}
+>
+  <Header />
+
+  <main class="container nf">
+    <section class="nf-hero">
+      <div>
+        <div class="psa-bar">🚨 Error 404 &nbsp;·&nbsp; for the love of endpoints</div>
+
+        <!-- The "s" wobbles, falls off and the badge turns into the correct name. Click to replay. -->
+        <button type="button" class="nf-stage" id="nfReplay" aria-label="Replay the animation" title="Again!">
+          <span class="nf-badge" aria-hidden="true">Intune<span class="nf-s">s</span><span class="nf-check">✓</span></span>
+        </button>
+
+        <h1 class="nf-title">This page doesn't exist.<br>Neither does "Intunes".</h1>
+        <p class="hero-body">We checked every device, every policy and every compliance report. The page you asked for never enrolled. Maybe someone typed the link into the "Intunes admin portal"?</p>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="/">Take me back to safety</a>
+          <a class="btn btn-secondary" href={INTUNE_DOCS_URL} target="_blank" rel="noopener noreferrer">Read the real Intune docs</a>
+        </div>
+      </div>
+
+      <div class="card nf-sync" aria-hidden="true">
+        <div class="nf-device">
+          <svg viewBox="0 0 120 90" width="120" height="90" role="presentation">
+            <rect x="14" y="8" width="92" height="60" rx="5" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="2"/>
+            <rect x="20" y="14" width="80" height="48" rx="2" fill="#EBF3FC"/>
+            <text x="60" y="49" text-anchor="middle" font-size="30" font-weight="600" fill="var(--primary)" class="nf-question">?</text>
+            <path d="M4 72 H116 L108 82 H12 Z" fill="var(--surface-3)" stroke="var(--border-strong)" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="card-title">Device sync</p>
+        <p class="mini">Checking in with the page you requested…</p>
+        <div class="nf-bar"><span></span></div>
+        <p class="nf-status">
+          <span class="nf-status-busy">🔄 Syncing…</span>
+          <span class="nf-status-fail">❌ Sync failed: page not found (0x404)</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    // Replay the falling-"s" animation on click (restart the CSS animations).
+    const stage = document.getElementById('nfReplay');
+    stage?.addEventListener('click', () => {
+      stage.classList.remove('nf-play');
+      void stage.offsetWidth; // force reflow so the animation restarts
+      stage.classList.add('nf-play');
+    });
+    stage?.classList.add('nf-play');
+  </script>
+</BaseLayout>
+
+<style>
+  .nf-hero {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 48px;
+    align-items: center;
+    padding: 52px 0 48px;
+  }
+  @media (max-width: 820px) {
+    .nf-hero { grid-template-columns: 1fr; padding: 36px 0 28px; }
+  }
+
+  .nf-title { font-size: clamp(30px, 4vw, 44px); }
+
+  /* ── The badge whose "s" falls off ─────────────────────────────── */
+  .nf-stage {
+    display: block;
+    background: none; border: 0; padding: 0; margin: 0 0 24px;
+    font: inherit; cursor: pointer;
+    min-height: 90px; /* room for the falling letter, no layout shift */
+  }
+  .nf-badge {
+    display: inline-flex; align-items: baseline;
+    font-size: clamp(40px, 6vw, 64px); font-weight: 600; line-height: 1.15;
+    color: #fff; background: var(--danger);
+    padding: 4px 18px; border-radius: var(--radius-sm);
+  }
+  .nf-s { display: inline-block; transform-origin: 10% 90%; }
+  .nf-check {
+    display: inline-block; overflow: hidden;
+    max-width: 0; opacity: 0; margin-left: 0;
+    font-size: .6em;
+  }
+
+  .nf-play .nf-badge { animation: nf-badge 3.2s var(--easing) forwards; }
+  .nf-play .nf-s     { animation: nf-fall  3.2s ease-in forwards; }
+  .nf-play .nf-check { animation: nf-check 3.2s var(--easing) forwards; }
+
+  @keyframes nf-fall {
+    0%, 22%  { transform: none; opacity: 1; max-width: 1ch; }
+    30%      { transform: rotate(14deg); }
+    36%      { transform: rotate(-6deg); }
+    42%      { transform: rotate(28deg); }
+    62%      { transform: translateY(140px) rotate(110deg); opacity: 0; max-width: 1ch; }
+    72%,100% { transform: translateY(140px) rotate(110deg); opacity: 0; max-width: 0; }
+  }
+  @keyframes nf-badge {
+    0%, 66%  { background: var(--danger); }
+    80%,100% { background: var(--primary); }
+  }
+  @keyframes nf-check {
+    0%, 78%  { max-width: 0; opacity: 0; margin-left: 0; transform: scale(.4); }
+    90%      { max-width: 1.2em; opacity: 1; margin-left: .3em; transform: scale(1.25); }
+    100%     { max-width: 1.2em; opacity: 1; margin-left: .3em; transform: scale(1); }
+  }
+
+  /* ── Fake device sync card ─────────────────────────────────────── */
+  .nf-sync { text-align: center; }
+  .nf-device { display: flex; justify-content: center; margin-bottom: 8px; }
+  .nf-question { animation: nf-blink 1.6s steps(2, jump-none) infinite; }
+  @keyframes nf-blink { 50% { opacity: .25; } }
+  .nf-bar {
+    height: 6px; border-radius: 9999px; background: var(--surface-3);
+    overflow: hidden; margin: 14px 0 10px;
+  }
+  .nf-bar span {
+    display: block; height: 100%; width: 99%;
+    background: var(--primary); border-radius: inherit;
+    animation: nf-progress 3.4s cubic-bezier(.2,.7,.4,1) forwards, nf-bar-fail .3s 3.4s forwards;
+    transform-origin: left; transform: scaleX(0);
+  }
+  @keyframes nf-progress { to { transform: scaleX(1); } }
+  @keyframes nf-bar-fail { to { background: var(--danger); } }
+  .nf-status { position: relative; font-size: 12px; font-weight: 600; min-height: 32px; }
+  .nf-status span { display: block; transition: opacity .2s; }
+  .nf-status-busy { color: var(--ink-muted); animation: nf-hide .2s 3.4s forwards; }
+  .nf-status-fail {
+    position: absolute; inset: 0; color: var(--danger);
+    opacity: 0; animation: nf-show .3s 3.4s forwards;
+  }
+  @keyframes nf-hide { to { opacity: 0; } }
+  @keyframes nf-show { to { opacity: 1; } }
+
+  /* Reduced motion: skip straight to the end state */
+  @media (prefers-reduced-motion: reduce) {
+    .nf-play .nf-badge, .nf-play .nf-s, .nf-play .nf-check,
+    .nf-question, .nf-bar span, .nf-status-busy, .nf-status-fail {
+      animation-duration: 1ms !important; animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+</style>

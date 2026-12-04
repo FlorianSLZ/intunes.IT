@@ -5,6 +5,23 @@ import {
   HERO_IMAGE, INTUNE_DOCS_URL, faq,
 } from '../data/site';
 
+interface Props {
+  /** Full <title>. Defaults to the home page title. */
+  title?: string;
+  description?: string;
+  /**
+   * true (default): the indexable home page with canonical, Open Graph, Twitter card and JSON-LD.
+   * false: a utility page such as 404, marked noindex and without those tags.
+   */
+  indexable?: boolean;
+}
+
+const {
+  title = `${PAGE_TITLE} | ${SITE_NAME}`,
+  description = META_DESCRIPTION,
+  indexable = true,
+} = Astro.props;
+
 const ogImage = new URL(HERO_IMAGE.png, SITE_URL).href;
 const logoImage = new URL('/images/intune-warning.png', SITE_URL).href;
 
@@ -104,19 +121,22 @@ const toJsonLd = (data: unknown) => JSON.stringify(data, null, 2).replace(/</g, 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{PAGE_TITLE} | {SITE_NAME}</title>
-  <meta name="description" content={META_DESCRIPTION} />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={indexable ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, follow'} />
   <meta name="author" content="scloud.work" />
   <meta name="color-scheme" content="light" />
   <meta name="generator" content={Astro.generator} />
-  <link rel="canonical" href={SITE_URL} />
   <link rel="icon" type="image/x-icon" href="/images/intune-warning.ico" />
   <link rel="apple-touch-icon" href="/images/intune-warning.png" />
-  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
   <!-- Self-hosted Umami analytics (owner-approved). Keep stats.salnova.ch in the CSP (public/_headers). -->
   <script is:inline defer src="https://stats.salnova.ch/insights.js" data-website-id="0978f4fe-39ed-4689-ac7a-ae3d192f4505"></script>
+
+  {indexable && (
+  <Fragment>
+  <link rel="canonical" href={SITE_URL} />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -142,6 +162,8 @@ const toJsonLd = (data: unknown) => JSON.stringify(data, null, 2).replace(/</g, 
 
   <!-- canvas-confetti is only fetched on the first correct quiz answer, so a DNS hint is enough -->
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  </Fragment>
+  )}
 </head>
 <body>
   <slot />
