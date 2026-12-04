@@ -2,29 +2,38 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Intune vs Intunes: Which Spelling Is Correct? | intunes.IT</title>
-  <meta name="description" content="A lovingly snarky PSA: Microsoft Intune ≠ Apple's iTunes. Welcome to intunes.IT, the home of gentle correction and cheeky clarity." />
+  <meta name="description" content="It's Intune, not Intunes. Microsoft Intune is a cloud device management (MDM/MAM) service; Apple's iTunes is a media app. A lovingly snarky PSA." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="scloud.work" />
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://intunes.it/">
   <link rel="icon" type="image/x-icon" href="images/intune-warning.ico">
   <link rel="apple-touch-icon" href="images/intune-warning.png">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
   <script defer src="https://stats.salnova.ch/insights.js" data-website-id="0978f4fe-39ed-4689-ac7a-ae3d192f4505"></script>
 
   <!-- Open Graph -->
   <meta property="og:type"        content="website" />
+  <meta property="og:locale"      content="en_US" />
   <meta property="og:url"         content="https://intunes.it/" />
   <meta property="og:site_name"   content="intunes.IT" />
   <meta property="og:title"       content="Intune vs Intunes: Which Spelling Is Correct?" />
-  <meta property="og:description" content="A lovingly snarky PSA: Microsoft Intune ≠ Apple's iTunes. Welcome to intunes.IT, the home of gentle correction and cheeky clarity." />
+  <meta property="og:description" content="It's Intune, not Intunes. Microsoft Intune is a cloud device management (MDM/MAM) service; Apple's iTunes is a media app. A lovingly snarky PSA." />
   <meta property="og:image"       content="https://intunes.it/images/Bart-ItsIntune-notIntunes.png" />
+  <meta property="og:image:type"   content="image/png" />
+  <meta property="og:image:width"  content="698" />
+  <meta property="og:image:height" content="527" />
+  <meta property="og:image:alt"    content="Cartoon of Bart Simpson writing &quot;It's Intune, not Intunes!&quot; over and over on a classroom chalkboard" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content="Intune vs Intunes: Which Spelling Is Correct?" />
-  <meta name="twitter:description" content="A lovingly snarky PSA: Microsoft Intune ≠ Apple's iTunes. Welcome to intunes.IT, the home of gentle correction and cheeky clarity." />
+  <meta name="twitter:description" content="It's Intune, not Intunes. Microsoft Intune is a cloud device management (MDM/MAM) service; Apple's iTunes is a media app. A lovingly snarky PSA." />
   <meta name="twitter:image"       content="https://intunes.it/images/Bart-ItsIntune-notIntunes.png" />
+  <meta name="twitter:image:alt"   content="Cartoon of Bart Simpson writing &quot;It's Intune, not Intunes!&quot; over and over on a classroom chalkboard" />
 
   <!-- Structured data: FAQ rich result -->
   <script type="application/ld+json">
@@ -89,7 +98,8 @@
     "description": "A lovingly snarky PSA correcting the common mistake of calling Microsoft Intune \"Intunes\".",
     "disambiguatingDescription": "Independent parody and PSA site pointing out a common spelling mistake. Not affiliated with, endorsed by, or sponsored by Microsoft or Apple. \"Intunes\" is not a real product name.",
     "image": "https://intunes.it/images/Bart-ItsIntune-notIntunes.png",
-    "dateModified": "2026-07-09",
+    "inLanguage": "en",
+    "dateModified": "2026-12-04",
     "publisher": { "@id": "https://scloud.work/#org" }
   }
   </script>
@@ -102,14 +112,53 @@
     "@id": "https://intunes.it/#webpage",
     "url": "https://intunes.it/",
     "name": "Intune vs Intunes: Which Spelling Is Correct?",
+    "description": "Microsoft Intune is a cloud-based device management (MDM/MAM) service. Apple's iTunes is a media app. The correct product name is Intune or Microsoft Intune, never \"Intunes\".",
     "isPartOf": { "@id": "https://intunes.it/#website" },
-    "about": { "@id": "https://scloud.work/#org" },
+    "about": { "@id": "https://intunes.it/#microsoft-intune" },
+    "mentions": { "@id": "https://intunes.it/#itunes" },
     "mainEntity": { "@id": "https://intunes.it/#faq" },
+    "primaryImageOfPage": {
+      "@type": "ImageObject",
+      "url": "https://intunes.it/images/Bart-ItsIntune-notIntunes.png",
+      "width": 698,
+      "height": 527
+    },
+    "datePublished": "2026-06-15",
+    "publisher": { "@id": "https://scloud.work/#org" },
     "inLanguage": "en"
   }
   </script>
 
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <!-- Structured data: the two products the page disambiguates -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Thing",
+        "@id": "https://intunes.it/#microsoft-intune",
+        "name": "Microsoft Intune",
+        "alternateName": "Intune",
+        "description": "Cloud-based endpoint management service from Microsoft for mobile device management (MDM) and mobile application management (MAM).",
+        "url": "https://learn.microsoft.com/mem/intune/",
+        "sameAs": [
+          "https://en.wikipedia.org/wiki/Microsoft_Intune",
+          "https://learn.microsoft.com/mem/intune/"
+        ]
+      },
+      {
+        "@type": "Thing",
+        "@id": "https://intunes.it/#itunes",
+        "name": "iTunes",
+        "description": "Media player, media library and device management app from Apple. Unrelated to Microsoft Intune.",
+        "sameAs": "https://en.wikipedia.org/wiki/ITunes"
+      }
+    ]
+  }
+  </script>
+
+  <!-- canvas-confetti is only fetched on the first correct quiz answer, so a DNS hint is enough -->
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 
   <style>
     /* ── Fluent Design tokens ─────────────────────────────────────────── */
@@ -419,7 +468,7 @@
       <div class="logo">
         <picture>
           <source srcset="images/intune-warning.avif" type="image/avif">
-          <img src="images/intune-warning.png" alt="Intune Warning Logo" width="512" height="512">
+          <img src="images/intune-warning.png" alt="" width="512" height="512">
         </picture>
         <span>intunes.IT</span>
       </div>
@@ -442,7 +491,7 @@
       <div class="hero-img">
         <picture>
           <source srcset="images/Bart-ItsIntune-notIntunes.avif" type="image/avif">
-          <img src="images/Bart-ItsIntune-notIntunes.png" alt="Bart says: It's Intune, not Intunes!" fetchpriority="high" decoding="async" width="698" height="527">
+          <img src="images/Bart-ItsIntune-notIntunes.png" alt="Cartoon of Bart Simpson writing &quot;It's Intune, not Intunes!&quot; over and over on a classroom chalkboard" fetchpriority="high" decoding="async" width="698" height="527">
         </picture>
       </div>
     </section>
@@ -522,7 +571,7 @@
             <p style="font-size:13px; color:var(--ink-muted); line-height:1.6">People commonly confuse Microsoft Intune with Apple's iTunes, leading them to add an "s" and call it "Intunes". The correct product name is "Intune" or "Microsoft Intune". There is no official Microsoft product called "Intunes" — if you see that spelling anywhere, including in a vendor email or job posting, it's simply a typo.</p>
           </div>
         </div>
-        <p style="margin-top:16px; font-size:11px; color:var(--ink-subdued)">Verified against <a href="https://learn.microsoft.com/mem/intune/" target="_blank" rel="noopener noreferrer">Microsoft's official Intune documentation</a> by <a href="https://scloud.work" target="_blank" rel="noopener noreferrer">scloud.work</a>. Last checked <span id="faqCheckedDate">July 2026</span>.</p>
+        <p style="margin-top:16px; font-size:11px; color:var(--ink-subdued)">Verified against <a href="https://learn.microsoft.com/mem/intune/" target="_blank" rel="noopener noreferrer">Microsoft's official Intune documentation</a> by <a href="https://scloud.work" target="_blank" rel="noopener noreferrer">scloud.work</a>. Last checked <span id="faqCheckedDate">December 2026</span>.</p>
       </article>
 
     </section>
@@ -532,7 +581,7 @@
   <footer>
     <div class="container">
       <p class="footer-text">Built, fact-checked, and maintained for fun by <a href="https://scloud.work" target="_blank" rel="noopener noreferrer">scloud.work</a>. Spotted a new "Intunes" sighting or have feedback? Reach out via the link above. Parody only — not affiliated with Microsoft or Apple. Need Intune help? Call Microsoft. Need iTunes? You'll need a time machine: macOS pre-2019, Windows pre-2024.</p>
-      <p class="footer-text" style="margin-top:4px">Last fact-checked: <span id="lastCheckedDate">July 2026</span>. Still not "Intunes".</p>
+      <p class="footer-text" style="margin-top:4px">Last fact-checked: <span id="lastCheckedDate">December 2026</span>. Still not "Intunes".</p>
     </div>
   </footer>
 

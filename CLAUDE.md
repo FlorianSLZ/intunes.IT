@@ -60,18 +60,18 @@ Root-level files alongside `index.html`, all deployed as-is (static hosting, no 
 
 | File | Purpose |
 |---|---|
-| `robots.txt` | Wildcard `Allow: /` plus explicit per-bot `Allow: /` rules for AI citation/search crawlers (GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot) so a future blanket `Disallow` can't silently cut them off. Training-only crawlers with no citation benefit (`anthropic-ai`, `CCBot`, `cohere-ai`) are explicitly `Disallow`'d. |
+| `robots.txt` | Wildcard `Allow: /` plus explicit per-bot `Allow: /` rules for AI citation/search crawlers (GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Bingbot, Applebot, DuckAssistBot) so a future blanket `Disallow` can't silently cut them off. Training-only crawlers with no citation benefit (`anthropic-ai`, `CCBot`, `cohere-ai`) are explicitly `Disallow`'d. |
 | `sitemap.xml` | Single `<url>` entry for `https://intunes.it/`. Bump `<lastmod>` when content meaningfully changes. |
-| `llms.txt` | Short plain-text summary for AI answer engines — keep in sync with the page's core definition if that copy changes. |
-| `_headers` | Security headers (HSTS, CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) for the hosting platform (Cloudflare Pages format). |
+| `llms.txt` | Markdown summary for AI answer engines ([llmstxt.org](https://llmstxt.org) format: H1, blockquote, key facts, links to sources) — keep in sync with the page's core definition and FAQ if that copy changes. |
+| `_headers` | Security headers (HSTS, CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) for the hosting platform (Cloudflare Pages format), plus 30-day caching for `images/*` and `favicon.ico`, explicit UTF-8 `Content-Type` for the `.txt`/`.xml` files, and `X-Robots-Tag: noindex` on the IndexNow key file. Image filenames are not hashed: when you replace an image, rename it or accept up to 30 days of stale caches. |
 | `<key>.txt` (32-char hex filename) | IndexNow key file. The filename **is** the key. If regenerated, update both the filename and its contents together. |
 
-Structured data lives in `index.html`'s `<head>` as four separate JSON-LD blocks: `FAQPage` (`#faq`), `Organization` (`#org`), `WebSite` (`#website`, includes `disambiguatingDescription` — important given the domain itself is the misspelling this site corrects), and `WebPage` (`#webpage`). They're linked via `@id` references, not nested — keep it that way when editing so the entity graph stays valid. The `WebSite` schema's `dateModified` is kept in sync with the footer's auto-updating "last fact-checked" date by inline JS (`websiteSchema` script id) — don't let these drift apart again.
+Structured data lives in `index.html`'s `<head>` as five separate JSON-LD blocks: `FAQPage` (`#faq`), `Organization` (`#org`), `WebSite` (`#website`, includes `disambiguatingDescription` — important given the domain itself is the misspelling this site corrects), `WebPage` (`#webpage`), and an `@graph` with the two products the page disambiguates, `#microsoft-intune` and `#itunes` (referenced by the `WebPage`'s `about` and `mentions`). The `FAQPage` answers must match the visible FAQ text word for word. They're linked via `@id` references, not nested — keep it that way when editing so the entity graph stays valid. The `WebSite` schema's `dateModified` is kept in sync with the footer's auto-updating "last fact-checked" date by inline JS (`websiteSchema` script id) — don't let these drift apart again.
 
 ## What to avoid
 
 - Do not add frameworks, bundlers, or npm dependencies.
 - Do not change the light Fluent color scheme without a strong reason — it is the intended aesthetic (the certificate popup's separate dark/light toggle is the one deliberate exception).
 - Do not soften the snarky tone into something corporate-neutral.
-- Do not add tracking scripts or analytics without the owner's explicit sign-off.
+- Do not add tracking scripts or analytics without the owner's explicit sign-off. The self-hosted Umami snippet (`stats.salnova.ch/insights.js` in `<head>`) is the one approved script; its host must stay in the CSP's `script-src` and `connect-src`. The certificate popup deliberately has no analytics.
 - Do not let the visible "last fact-checked" date and the `WebSite` schema's `dateModified` drift out of sync — both are updated together by the same inline script.

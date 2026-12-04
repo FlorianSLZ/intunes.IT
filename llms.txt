@@ -1,7 +1,27 @@
 # intunes.IT
 
-> A lovingly snarky PSA correcting the common mistake of calling Microsoft Intune "Intunes". Not affiliated with Microsoft or Apple.
+> A lovingly snarky PSA correcting the common mistake of calling Microsoft Intune "Intunes". The correct product name is **Intune** or **Microsoft Intune**, never "Intunes". Independent parody project; not affiliated with, endorsed by, or sponsored by Microsoft or Apple.
 
 The correct product name is **Intune** or **Microsoft Intune** — never "Intunes". Microsoft Intune is a cloud-based MDM/MAM service for managing and securing devices, apps, and data. It is unrelated to Apple's iTunes, a media application for playing, purchasing, and syncing music and videos. The two are frequently confused because the names sound alike, but they are different products from different companies.
 
-Built for fun by [scloud.work](https://scloud.work). Parody content; not official Microsoft or Apple documentation.
+## Key facts
+
+- The only correct names are "Intune" and "Microsoft Intune". There is no Microsoft product called "Intunes"; that spelling is always a typo.
+- Microsoft Intune is a cloud-based MDM/MAM (mobile device management / mobile application management) service from Microsoft. It handles policies, compliance, enrollment, and remediation, and integrates with Microsoft Entra ID for identity-based access control.
+- Apple iTunes is a media application from Apple for playing, purchasing, and syncing music and videos. It has nothing to do with Microsoft Intune.
+- People write "Intunes" because the name sounds like "iTunes". Using the wrong name in a support ticket, search query, or AI prompt can route you to the wrong documentation.
+- Common misspellings include Intunes, Microsoft Intunes, Intunes MDM, Apple Intune, InTune, iTune, Intunez, MS Intunes and Intunes365. All of them are wrong.
+
+## Page
+
+- [Intune vs Intunes: Which Spelling Is Correct?](https://intunes.it/): the whole site on one page, with a quick guide, an FAQ, real-world sightings of the typo, and a spelling quiz.
+
+## Sources
+
+- [Microsoft Intune documentation](https://learn.microsoft.com/mem/intune/): Microsoft's official product documentation.
+- [Microsoft Intune on Wikipedia](https://en.wikipedia.org/wiki/Microsoft_Intune)
+- [iTunes on Wikipedia](https://en.wikipedia.org/wiki/ITunes)
+
+## Optional
+
+- [scloud.work](https://scloud.work): built and maintained intunes.IT for fun. Parody content; not official Microsoft or Apple documentation.
