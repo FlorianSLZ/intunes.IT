@@ -1,15 +1,14 @@
 ---
-import { faq, INTUNE_DOCS_URL, LAST_FACT_CHECK_LABEL } from '../data/site';
+import { faq } from '../data/site';
 ---
-<article class="card wide">
-  <h2 class="card-title">Frequently Asked (and Mildly Enraging) Questions</h2>
-  <div style="display:flex; flex-direction:column; gap:16px">
+<section class="section" id="faq" aria-labelledby="faqTitle">
+  <h2 class="section-title" id="faqTitle">Frequently Asked (and Mildly Enraging) Questions</h2>
+  <div class="faq">
     {faq.map(({ question, answer }) => (
       <div>
-        <h3 style="font-size:14px; font-weight:600; color:var(--ink); margin-bottom:4px">{question}</h3>
-        <p style="font-size:13px; color:var(--ink-muted); line-height:1.6">{answer}</p>
+        <h3>{question}</h3>
+        <p>{answer}</p>
       </div>
     ))}
   </div>
-  <p style="margin-top:16px; font-size:11px; color:var(--ink-subdued)">Verified against <a href={INTUNE_DOCS_URL} target="_blank" rel="noopener noreferrer">Microsoft's official Intune documentation</a> by <a href="https://scloud.work" target="_blank" rel="noopener noreferrer">scloud.work</a>. Last checked <span id="faqCheckedDate">{LAST_FACT_CHECK_LABEL}</span>.</p>
-</article>
+</section>

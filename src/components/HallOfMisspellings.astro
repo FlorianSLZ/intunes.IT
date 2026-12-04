@@ -1,11 +1,10 @@
 ---
 import { typos } from '../data/site';
 ---
-<article class="card">
-  <h2 class="card-title">Hall of Misspellings <span style="font-size:12px; font-weight:400; color:var(--ink-muted)">(100% real, 1% shame)</span></h2>
-  <p style="font-size:13px; color:var(--ink-muted); margin-bottom:4px">We've seen them all: ✗ Intunes, ✗ Intunes MDM, ✗ Microsoft Intunes, ✗ Apple Intune, ✗ iToons, ✗ InTune (camel case crimes). The correct name is always ✓ Microsoft Intune. Click any below to correct it.</p>
-  <div class="divider"></div>
-  <div style="display:flex; gap:8px; flex-wrap:wrap" id="chips">
-    {typos.map((word) => <button type="button" class="ghost-btn" style="border-style:dashed">✗ {word}</button>)}
+<article class="card" id="hall" aria-labelledby="hallTitle">
+  <h2 class="card-title" id="hallTitle">Hall of Misspellings</h2>
+  <p class="note">Some we've seen in real tickets, some we invented for the quiz. Click one to fix it.</p>
+  <div class="chips" id="chips">
+    {typos.map((word) => <button type="button" class="ghost-btn">✗ {word}</button>)}
   </div>
 </article>

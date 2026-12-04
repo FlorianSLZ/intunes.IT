@@ -16,13 +16,12 @@ IT admins, help-desk staff, and confused end-users constantly say *"Microsoft In
 
 | Section | What it does |
 |---|---|
-| **Hero** | States the correction, lets visitors pledge to use the correct name or copy it to the clipboard |
-| **Quick Guide** | Side-by-side explanation: Microsoft Intune (MDM/MAM) vs Apple iTunes (media player) |
-| **Typo Marquee** | Scrolling ribbon of real-world misspellings (shuffled on every load) |
-| **Fact Badges** | Five quick-fire facts distinguishing Intune from iTunes |
-| **FAQ** | Short answers to the questions people actually search for |
-| **Hall of Misspellings** | Interactive chips — click any wrong name and it corrects itself to *Microsoft Intune ✅* |
+| **Hero** | States the correction and a fact-only definition. Share the page, copy the correct name, or take the pledge. A Find and Replace dialog fixes every misspelling on the page. |
+| **Comparison table** | Microsoft Intune vs Apple iTunes: maker, purpose, release year, status today, with sources |
 | **Quiz** | Flash-card quiz: Is this word actually Intune? Confetti on correct answers, red screen flash on wrong ones |
+| **Hall of Misspellings** | Interactive chips: click any wrong name and it corrects itself to *Microsoft Intune* |
+| **Where the "s" sneaks in** | Typical places the typo shows up, with a link to submit a sighting |
+| **FAQ** | Short answers to the questions people actually search for |
 
 ### Misspellings catalogued
 
@@ -37,7 +36,7 @@ Built with [Astro](https://astro.build) as a static site: no UI framework, no cl
 - **Astro** — renders the single page at build time from small components and one data file
 - **[canvas-confetti](https://github.com/catdad/canvas-confetti)** — CDN-loaded on the first correct quiz answer
 - **CSS custom properties** — light Fluent Design palette
-- **CSS animations** — infinite marquee scroll, red-pulse overlay on wrong answers
+- **CSS animations** — red-pulse overlay on wrong answers
 - **Vanilla JS** — quiz, streaks, Exam Mode and the printable certificate
 
 ---
@@ -54,7 +53,7 @@ intunes.IT/
 │   ├── llms.txt
 │   └── images/
 └── src/
-    ├── data/site.ts             # Typos, facts, FAQ, fact-check date: edit content here
+    ├── data/site.ts             # Definition, typos, comparison, FAQ, fact-check date: edit content here
     ├── layouts/BaseLayout.astro # <head>, meta tags, JSON-LD
     ├── components/              # One component per page section
     ├── pages/
@@ -93,6 +92,6 @@ Spotted a misspelling that's not in the list? Open a PR and add it to the `typos
 
 ## Disclaimer
 
-Parody only. Not affiliated with Microsoft or Apple. Need actual Intune help? Contact Microsoft support. Need iTunes? You'll need a time machine (macOS pre-2019 / Windows pre-2024).
+Parody only. Not affiliated with Microsoft or Apple. Need actual Intune help? Contact Microsoft support. Need iTunes? On Windows it still exists, for podcasts and audiobooks. On a Mac, ask the Music app.
 
 Built for fun by [scloud.work](https://scloud.work).

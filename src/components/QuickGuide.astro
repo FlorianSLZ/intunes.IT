@@ -1,26 +1,19 @@
 ---
-import { typos, facts, INTUNE_DOCS_URL } from '../data/site';
+import { comparison, INTUNE_DOCS_URL, ITUNES_SUPPORT_URL } from '../data/site';
 ---
-<article class="card wide">
-  <h2 class="card-title">Quick guide for the confused</h2>
-  <ul style="padding-left:18px; color:var(--ink-muted); line-height:1.8;">
-    <li><strong style="color:var(--ink)">Microsoft Intune</strong> is a cloud service that <em>manages</em> and <em>secures</em> devices, apps, and data. Think policies, compliance, enrollment, remediation, and a lot of happy security people.</li>
-    <li><strong style="color:var(--ink)">Apple iTunes</strong> is a classic media app for <em>playing</em>, <em>purchasing</em>, and <em>syncing</em> music and videos. Great for nostalgia, not so great for deploying a configuration profile.</li>
-  </ul>
-  <p style="margin-top:12px; font-size:13px; color:var(--ink-muted)">Both names sound nearly identical and both come from tech giants — but the similarity ends there. Getting the name right matters in practice: a support ticket or Copilot prompt referencing "Intunes" can land in the wrong context and waste everyone's time.</p>
-  <p style="margin-top:8px; font-size:12px; color:var(--ink-subdued)">Don't take our word for it: <a href={INTUNE_DOCS_URL} target="_blank" rel="noopener noreferrer">read Microsoft's official Intune documentation</a> or the <a href="https://en.wikipedia.org/wiki/Microsoft_Intune" target="_blank" rel="noopener noreferrer">Wikipedia entry for Microsoft Intune</a>.</p>
-  <div class="divider"></div>
-  <div class="marquee" aria-hidden="true">
-    {['typoTrack1', 'typoTrack2'].map((id) => (
-      <div class="marquee-track" id={id}>
-        {typos.map((word) => <span class="bubble">{word}</span>)}
-      </div>
-    ))}
+<section class="section" id="compare" aria-labelledby="compareTitle">
+  <h2 class="section-title" id="compareTitle">Intune vs. iTunes at a glance</h2>
+  <div class="table-wrap">
+    <table class="compare">
+      <thead>
+        <tr><th scope="col"><span class="visually-hidden">Property</span></th><th scope="col">Microsoft Intune</th><th scope="col">Apple iTunes</th></tr>
+      </thead>
+      <tbody>
+        {comparison.map((row) => (
+          <tr><th scope="row">{row.label}</th><td data-label="Microsoft Intune">{row.intune}</td><td data-label="Apple iTunes">{row.itunes}</td></tr>
+        ))}
+      </tbody>
+    </table>
   </div>
-  <div class="divider"></div>
-  <div class="grid-badges" id="factGrid">
-    {facts.map((f) => (
-      <div class="badge"><span style="font-size:20px">{f.icon}</span><div><strong>{f.title}</strong><div class="mini">{f.text}</div></div></div>
-    ))}
-  </div>
-</article>
+  <p class="note">Sources: <a href={INTUNE_DOCS_URL} target="_blank" rel="noopener noreferrer">Microsoft Intune documentation</a>, <a href={ITUNES_SUPPORT_URL} target="_blank" rel="noopener noreferrer">Apple Support</a>, <a href="https://en.wikipedia.org/wiki/Microsoft_Intune" target="_blank" rel="noopener noreferrer">Wikipedia</a>.</p>
+</section>

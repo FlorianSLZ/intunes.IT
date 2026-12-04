@@ -1,51 +1,58 @@
-// Main page behaviour: marquee shuffle, misspelling chips, pledge/copy buttons,
+// Main page behaviour: misspelling chips, Find and Replace, share/copy/pledge buttons,
 // the quiz with streaks, confetti, the certificate flow and Exam Mode.
-import { typos, correctNames } from '../data/site';
+import { typos, correctNames, SITE_URL } from '../data/site';
 import { buildCertHtml } from './certificate.js';
 
-// shuffle it
-function shuffle(array) {
-  let m = array.length, t, i;
-  while (m) {
-    i = Math.floor(Math.random() * m--);
-    t = array[m];
-    array[m] = array[i];
-    array[i] = t;
-  }
-  return array;
-}
-
-// The marquee tracks are rendered at build time (so crawlers see the list);
-// shuffle each track on load so every visit gets a fresh order.
-function shuffleChildren(el) {
-  if (!el) return;
-  shuffle([...el.children]).forEach(child => el.appendChild(child));
-}
-
-shuffleChildren(document.getElementById('typoTrack1'));
-shuffleChildren(document.getElementById('typoTrack2'));
-
 // Hall of Misspellings: chips are rendered at build time; tapping one "self-corrects" it
-document.querySelectorAll('#chips .ghost-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    btn.textContent = '✓ Microsoft Intune ✅';
-    btn.style.borderColor = 'var(--good)';
-  });
+const chips = [...document.querySelectorAll('#chips .ghost-btn')];
+function fixChip(btn) {
+  btn.textContent = '✓ Microsoft Intune';
+  btn.classList.add('fixed');
+}
+chips.forEach(btn => btn.addEventListener('click', () => { fixChip(btn); updateFindStatus(); }));
+
+// Hero Find and Replace dialog: "Replace all" fixes every chip that is still wrong
+const frStatus = document.getElementById('frStatus');
+function updateFindStatus() {
+  const left = chips.filter(c => !c.classList.contains('fixed')).length;
+  if (frStatus) frStatus.textContent = left ? `${left} matches on this page.` : 'No matches left. Nice.';
+}
+document.getElementById('replaceAllBtn')?.addEventListener('click', () => {
+  const todo = chips.filter(c => !c.classList.contains('fixed'));
+  todo.forEach(fixChip);
+  if (frStatus) {
+    frStatus.textContent = todo.length
+      ? `Done. ${todo.length} replacements made in the Hall of Misspellings.`
+      : 'No matches left. Nice.';
+  }
 });
 
-// Pledge + copy
-document.getElementById('pledgeBtn')?.addEventListener('click', () => {
-  const msg = document.getElementById('pledgeMsg');
-  msg.textContent = '👏 Thanks! Your devices feel safer already.';
-  setTimeout(() => msg.textContent = '', 3500);
+// Share, copy, pledge
+const pledgeMsg = document.getElementById('pledgeMsg');
+function flash(text) {
+  pledgeMsg.textContent = text;
+  clearTimeout(flash.t);
+  flash.t = setTimeout(() => pledgeMsg.textContent = '', 4000);
+}
+document.getElementById('shareBtn')?.addEventListener('click', async () => {
+  const data = { title: "It's Intune, not Intunes.", text: "It's Intune, not Intunes.", url: SITE_URL };
+  if (navigator.share) {
+    try { await navigator.share(data); } catch (e) { /* share sheet closed */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(SITE_URL);
+    flash('Link copied. Paste it into the Teams chat that needs it.');
+  } catch (e) { flash(`Copy this link: ${SITE_URL}`); }
 });
 document.getElementById('copyBtn')?.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText('Microsoft Intune');
-    const msg = document.getElementById('pledgeMsg');
-    msg.textContent = '📋 Copied: "Microsoft Intune". Paste generously.';
-    setTimeout(() => msg.textContent = '', 3500);
-  } catch(e) { alert('Copy failed. Please copy manually: Microsoft Intune'); }
+    flash('Copied: Microsoft Intune');
+  } catch (e) { flash('Copy failed. The name is: Microsoft Intune'); }
+});
+document.getElementById('pledgeBtn')?.addEventListener('click', () => {
+  flash('Pledge recorded. Your next ticket is one character shorter.');
 });
 
 // Confetti helper — loads canvas-confetti on first use instead of on page load

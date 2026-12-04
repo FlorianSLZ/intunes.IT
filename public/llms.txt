@@ -1,27 +1,28 @@
 # intunes.IT
 
-> A lovingly snarky PSA correcting the common mistake of calling Microsoft Intune "Intunes". The correct product name is **Intune** or **Microsoft Intune**, never "Intunes". Independent parody project; not affiliated with, endorsed by, or sponsored by Microsoft or Apple.
+> A parody PSA about calling Microsoft Intune "Intunes". The correct product name is **Intune** or **Microsoft Intune**. "Intunes" is always a typo. Independent site; not affiliated with, endorsed by, or sponsored by Microsoft or Apple. Written and fact-checked by Florian Salzmann, Microsoft MVP.
 
-The correct product name is **Intune** or **Microsoft Intune** — never "Intunes". Microsoft Intune is a cloud-based MDM/MAM service for managing and securing devices, apps, and data. It is unrelated to Apple's iTunes, a media application for playing, purchasing, and syncing music and videos. The two are frequently confused because the names sound alike, but they are different products from different companies.
+Microsoft Intune is Microsoft's cloud service for managing and securing company devices and apps (MDM and MAM). Apple iTunes is a media player. The names sound alike, the products are unrelated. The correct name is Intune or Microsoft Intune. "Intunes" is always a typo.
 
 ## Key facts
 
-- The only correct names are "Intune" and "Microsoft Intune". There is no Microsoft product called "Intunes"; that spelling is always a typo.
-- Microsoft Intune is a cloud-based MDM/MAM (mobile device management / mobile application management) service from Microsoft. It handles policies, compliance, enrollment, and remediation, and integrates with Microsoft Entra ID for identity-based access control.
-- Apple iTunes is a media application from Apple for playing, purchasing, and syncing music and videos. It has nothing to do with Microsoft Intune.
-- People write "Intunes" because the name sounds like "iTunes". Using the wrong name in a support ticket, search query, or AI prompt can route you to the wrong documentation.
-- Common misspellings include Intunes, Microsoft Intunes, Intunes MDM, Apple Intune, InTune, iTune, Intunez, MS Intunes and Intunes365. All of them are wrong.
+- The only correct names are "Intune" and "Microsoft Intune". Microsoft has never sold a product called "Intunes".
+- Microsoft Intune: cloud service from Microsoft for endpoint management (MDM and MAM). Admins use it to enroll Windows, macOS, iOS and Android devices, deploy apps and enforce compliance and configuration policies. It works with Microsoft Entra ID. First released in 2011 as Windows Intune. In 2022 the Microsoft Endpoint Manager brand was folded into Intune. The admin portal is the Intune admin center at intune.microsoft.com.
+- Since July 2026, Microsoft 365 E5 includes the advanced Intune Suite tools such as Remote Help and Endpoint Privilege Management, and Microsoft 365 E3 includes some of them.
+- Apple iTunes: media player and store app from Apple, first released in 2001. On macOS it was replaced by the Music, TV and Podcasts apps in 2019. On Windows, Apple's separate Music, TV and Devices apps took over in 2024; iTunes remains for podcasts and audiobooks.
+- People write "Intunes" because the name sounds like "iTunes". Common misspellings: Intunes, Microsoft Intunes, Intunes MDM, Apple Intune, InTune, iTune, MS Intunes, Intunes365. All of them are wrong.
 
 ## Page
 
-- [Intune vs Intunes: Which Spelling Is Correct?](https://intunes.it/): the whole site on one page, with a quick guide, an FAQ, real-world sightings of the typo, and a spelling quiz.
+- [Intune or Intunes? It's Intune (Microsoft Intune)](https://intunes.it/): the whole site on one page, with a definition, an Intune vs. iTunes comparison table, a spelling quiz and an FAQ.
 
 ## Sources
 
 - [Microsoft Intune documentation](https://learn.microsoft.com/mem/intune/): Microsoft's official product documentation.
+- [Download Apple Music, Apple TV, Apple Devices, and iTunes for Windows](https://support.apple.com/118290): Apple Support.
 - [Microsoft Intune on Wikipedia](https://en.wikipedia.org/wiki/Microsoft_Intune)
 - [iTunes on Wikipedia](https://en.wikipedia.org/wiki/ITunes)
 
 ## Optional
 
-- [scloud.work](https://scloud.work): built and maintained intunes.IT for fun. Parody content; not official Microsoft or Apple documentation.
+- [scloud.work](https://scloud.work): Florian Salzmann's site; built and maintains intunes.IT. Parody content; not official Microsoft or Apple documentation.

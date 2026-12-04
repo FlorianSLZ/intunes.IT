@@ -1,11 +1,13 @@
-<article class="card wide">
-  <h2 class="card-title">Real sightings in the wild <span style="font-size:12px; font-weight:400; color:var(--ink-muted)">(certified cringe)</span></h2>
-  <p style="font-size:13px; color:var(--ink-muted); margin-bottom:12px">This isn't hypothetical. The "s" creeps in everywhere:</p>
-  <ul style="padding-left:18px; color:var(--ink-muted); line-height:1.9; font-size:13px;">
-    <li>Job postings asking for "3+ years of Intunes administration experience" — recruiters, please.</li>
-    <li>PowerShell script comments like <code style="background:var(--surface-2); padding:1px 6px; border-radius:var(--radius-sm);"># TODO: fix Intunes MDM sync</code> — the script doesn't judge you, but we do.</li>
-    <li>Vendor renewal emails referencing an "Intunes license" — nobody has ever sold you that, because it doesn't exist.</li>
-    <li>Internal wikis and runbooks with a confidently wrong "Intunes Admin Portal" link in the header.</li>
+---
+import { SIGHTING_URL } from '../data/site';
+---
+<section class="section" id="sightings" aria-labelledby="sightingsTitle">
+  <h2 class="section-title" id="sightingsTitle">Where the "s" sneaks in</h2>
+  <ul class="list">
+    <li>Job ads asking for "3+ years of Intunes administration".</li>
+    <li>Comments in PowerShell scripts: <code># TODO: fix Intunes MDM sync</code></li>
+    <li>Renewal quotes for an "Intunes license". There is no such SKU.</li>
+    <li>Runbooks linking to the "Intunes Admin Portal". Its real name is the Intune admin center, at intune.microsoft.com.</li>
   </ul>
-  <p style="margin-top:12px; font-size:12px; color:var(--ink-subdued)">✗ Intunes is never correct. ✓ Intune or ✓ Microsoft Intune always is.</p>
-</article>
+  <p class="note">Seen one in the wild? <a href={SIGHTING_URL} target="_blank" rel="noopener noreferrer">Submit a sighting on GitHub</a>.</p>
+</section>

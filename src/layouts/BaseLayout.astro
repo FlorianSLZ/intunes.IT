@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import {
   SITE_URL, SITE_NAME, PAGE_TITLE, META_DESCRIPTION, DATE_PUBLISHED, LAST_FACT_CHECK,
-  HERO_IMAGE, INTUNE_DOCS_URL, faq,
+  OG_IMAGE, INTUNE_DOCS_URL, DEFINITION, AUTHOR, faq,
 } from '../data/site';
 
 interface Props {
@@ -22,8 +22,8 @@ const {
   indexable = true,
 } = Astro.props;
 
-const ogImage = new URL(HERO_IMAGE.png, SITE_URL).href;
-const logoImage = new URL('/images/intune-warning.png', SITE_URL).href;
+const ogImage = new URL(OG_IMAGE.png, SITE_URL).href;
+const PERSON_ID = 'https://scloud.work/#person';
 
 // Structured data. Separate blocks linked by @id (not nested), so the entity graph
 // stays valid. See CLAUDE.md before changing it.
@@ -39,24 +39,29 @@ const schemas = [
     })),
   },
   {
+    // Same @id and profile links as scloud.work's own Person schema: keep them aligned.
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': PERSON_ID,
+    name: AUTHOR.name,
+    url: AUTHOR.url,
+    award: 'Microsoft Most Valuable Professional (MVP)',
+    worksFor: { '@id': 'https://scloud.work/#org' },
+    sameAs: [
+      'https://www.linkedin.com/in/fsalzmann/',
+      'https://github.com/FlorianSLZ',
+      'https://x.com/FlorianSLZ',
+      AUTHOR.mvpUrl,
+    ],
+  },
+  {
+    // No logo here on purpose: the intunes.IT warning sign is not scloud.work's logo.
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': 'https://scloud.work/#org',
     name: 'scloud.work',
     url: 'https://scloud.work',
-    logo: { '@type': 'ImageObject', url: logoImage, width: 512, height: 512 },
-    founder: {
-      '@type': 'Person',
-      '@id': 'https://scloud.work/#person',
-      name: 'Florian Salzmann',
-      url: 'https://scloud.work/en/about-florian/',
-      sameAs: [
-        'https://www.linkedin.com/in/fsalzmann/',
-        'https://github.com/FlorianSLZ',
-        'https://x.com/FlorianSLZ',
-        'https://mvp.microsoft.com/en-us/PublicProfile/5005162',
-      ],
-    },
+    founder: { '@id': PERSON_ID },
   },
   {
     '@context': 'https://schema.org',
@@ -70,7 +75,7 @@ const schemas = [
     image: ogImage,
     inLanguage: 'en',
     dateModified: LAST_FACT_CHECK,
-    publisher: { '@id': 'https://scloud.work/#org' },
+    publisher: { '@id': PERSON_ID },
   },
   {
     '@context': 'https://schema.org',
@@ -78,15 +83,18 @@ const schemas = [
     '@id': `${SITE_URL}#webpage`,
     url: SITE_URL,
     name: PAGE_TITLE,
-    description:
-      'Microsoft Intune is a cloud-based device management (MDM/MAM) service. Apple\'s iTunes is a media app. The correct product name is Intune or Microsoft Intune, never "Intunes".',
+    description: DEFINITION,
     isPartOf: { '@id': `${SITE_URL}#website` },
     about: { '@id': `${SITE_URL}#microsoft-intune` },
     mentions: { '@id': `${SITE_URL}#itunes` },
     mainEntity: { '@id': `${SITE_URL}#faq` },
-    primaryImageOfPage: { '@type': 'ImageObject', url: ogImage, width: HERO_IMAGE.width, height: HERO_IMAGE.height },
+    primaryImageOfPage: { '@type': 'ImageObject', url: ogImage, width: OG_IMAGE.width, height: OG_IMAGE.height },
     datePublished: DATE_PUBLISHED,
-    publisher: { '@id': 'https://scloud.work/#org' },
+    dateModified: LAST_FACT_CHECK,
+    lastReviewed: LAST_FACT_CHECK,
+    author: { '@id': PERSON_ID },
+    reviewedBy: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
     inLanguage: 'en',
   },
   {
@@ -124,7 +132,7 @@ const toJsonLd = (data: unknown) => JSON.stringify(data, null, 2).replace(/</g, 
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="robots" content={indexable ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, follow'} />
-  <meta name="author" content="scloud.work" />
+  <meta name="author" content="Florian Salzmann" />
   <meta name="color-scheme" content="light" />
   <meta name="generator" content={Astro.generator} />
   <link rel="icon" type="image/x-icon" href="/images/intune-warning.ico" />
@@ -147,16 +155,16 @@ const toJsonLd = (data: unknown) => JSON.stringify(data, null, 2).replace(/</g, 
   <meta property="og:description" content={META_DESCRIPTION} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content={String(HERO_IMAGE.width)} />
-  <meta property="og:image:height" content={String(HERO_IMAGE.height)} />
-  <meta property="og:image:alt" content={HERO_IMAGE.alt} />
+  <meta property="og:image:width" content={String(OG_IMAGE.width)} />
+  <meta property="og:image:height" content={String(OG_IMAGE.height)} />
+  <meta property="og:image:alt" content={OG_IMAGE.alt} />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={PAGE_TITLE} />
   <meta name="twitter:description" content={META_DESCRIPTION} />
   <meta name="twitter:image" content={ogImage} />
-  <meta name="twitter:image:alt" content={HERO_IMAGE.alt} />
+  <meta name="twitter:image:alt" content={OG_IMAGE.alt} />
 
   {schemas.map((schema) => <script is:inline type="application/ld+json" set:html={toJsonLd(schema)} />)}
 

@@ -1,9 +1,9 @@
 ---
-import { LAST_FACT_CHECK_LABEL } from '../data/site';
+import { LAST_FACT_CHECK_LABEL, AUTHOR, INTUNE_DOCS_URL, SIGHTING_URL } from '../data/site';
 ---
 <footer>
   <div class="container">
-    <p class="footer-text">Built, fact-checked, and maintained for fun by <a href="https://scloud.work" target="_blank" rel="noopener noreferrer">scloud.work</a>. Spotted a new "Intunes" sighting or have feedback? Reach out via the link above. Parody only — not affiliated with Microsoft or Apple. Need Intune help? Call Microsoft. Need iTunes? You'll need a time machine: macOS pre-2019, Windows pre-2024.</p>
-    <p class="footer-text" style="margin-top:4px">Last fact-checked: <span id="lastCheckedDate">{LAST_FACT_CHECK_LABEL}</span>. Still not "Intunes".</p>
+    <p class="footer-text">Written and fact-checked by <a href={AUTHOR.url} target="_blank" rel="noopener noreferrer">{AUTHOR.name}</a>, <a href={AUTHOR.mvpUrl} target="_blank" rel="noopener noreferrer">Microsoft MVP</a>, against <a href={INTUNE_DOCS_URL} target="_blank" rel="noopener noreferrer">Microsoft's Intune documentation</a>. Last fact-checked: <span id="lastCheckedDate">{LAST_FACT_CHECK_LABEL}</span>.</p>
+    <p class="footer-text">Feedback or a new sighting? <a href={SIGHTING_URL} target="_blank" rel="noopener noreferrer">Open an issue on GitHub</a>. Parody site, not affiliated with Microsoft or Apple. Need Intune help? Ask Microsoft. Need iTunes? On Windows it still exists, for podcasts and audiobooks. On a Mac, ask the Music app.</p>
   </div>
 </footer>

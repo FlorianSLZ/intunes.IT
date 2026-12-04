@@ -17,14 +17,15 @@ import ExamOverlay from '../components/ExamOverlay.astro';
 
   <main class="container">
     <Hero />
+    <QuickGuide />
 
-    <section class="panel" aria-label="Education and shenanigans">
-      <QuickGuide />
+    <section class="play" aria-label="Quiz and Hall of Misspellings">
       <Quiz />
       <HallOfMisspellings />
-      <Sightings />
-      <Faq />
     </section>
+
+    <Sightings />
+    <Faq />
   </main>
 
   <Footer />
